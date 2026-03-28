@@ -1,0 +1,410 @@
+PS D:\radbouds6\netsec\src> py unittests.py -l DEBUG -v -k test_00 -k test_10 -k test_11
+test_00_segment_length (__main__.T.test_00_segment_length) ... 2026-02-19 19:30:02,545:unittests.py:INFO:waiting for a process to finish for 5.000 seconds
+2026-02-19 19:30:02,728:btcp.client_socket:DEBUG:__init__ called
+2026-02-19 19:30:02,729:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:02,729:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 29606
+2026-02-19 19:30:02,729:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:02,732:btcp.server_socket:DEBUG:__init__() called.
+2026-02-19 19:30:02,732:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:02,732:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 12208
+2026-02-19 19:30:02,733:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:02,734:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:02,735:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:02,735:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 20000, remote address localhost & port 30000
+2026-02-19 19:30:02,736:btcp.client_socket:INFO:Socket initialized with sendbuf size 1000
+2026-02-19 19:30:02,736:btcp.client_socket:DEBUG:connect called
+2026-02-19 19:30:02,738:btcp.server_socket:INFO:Socket initialized with recvbuf size 1000
+2026-02-19 19:30:02,738:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:02,739:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:02,739:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 30000, remote address localhost & port 20000
+2026-02-19 19:30:02,740:btcp.server_socket:DEBUG:accept called
+2026-02-19 19:30:02,787:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,787:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,787:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,788:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,788:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,788:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,789:btcp.client_socket:INFO:SYN sent with seqnum: 10783 size: 1018
+2026-02-19 19:30:02,789:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,789:btcp.server_socket:DEBUG:current state: 0
+2026-02-19 19:30:02,790:btcp.server_socket:DEBUG:received segment len=1018, checksum field=d1df
+2026-02-19 19:30:02,790:btcp.server_socket:DEBUG:received seqnum=2a1f, checksum field=d1df
+2026-02-19 19:30:02,790:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,790:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,791:btcp.server_socket:DEBUG:_closed_segment_received called
+2026-02-19 19:30:02,791:btcp.server_socket:WARNING:Segment received in CLOSED state.
+2026-02-19 19:30:02,791:btcp.server_socket:WARNING:Normally we wouldn't process this, but the rudimentary implementation never leaves the CLOSED state.
+2026-02-19 19:30:02,792:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:02,792:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:02,792:btcp.server_socket:INFO:SYN received from client
+2026-02-19 19:30:02,793:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,793:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,793:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,794:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,795:btcp.server_socket:INFO:SYN-ACK sent
+2026-02-19 19:30:02,795:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:02,795:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:02,795:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:02,796:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:02,796:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,796:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,797:btcp.client_socket:INFO:SYN-ACK received: seq=43027 ack=10784
+2026-02-19 19:30:02,797:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,797:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,797:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,798:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,799:btcp.client_socket:INFO:handshake successful
+2026-02-19 19:30:02,799:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,799:btcp.client_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,799:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:02,799:btcp.server_socket:DEBUG:received segment len=1018, checksum field=2bca
+2026-02-19 19:30:02,800:btcp.server_socket:DEBUG:received seqnum=2a20, checksum field=2bca
+2026-02-19 19:30:02,799:btcp.client_socket:DEBUG:send called
+2026-02-19 19:30:02,800:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,800:btcp.client_socket:DEBUG:12 bytes passed to send
+2026-02-19 19:30:02,800:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,800:btcp.client_socket:INFO:Queueing data for transmission
+2026-02-19 19:30:02,800:btcp.client_socket:DEBUG:Cumulative data queued: 0 bytes
+2026-02-19 19:30:02,800:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:02,801:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,801:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:02,801:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,801:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:02,801:btcp.client_socket:DEBUG:Putting chunk in send queue.
+2026-02-19 19:30:02,801:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:02,801:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,802:btcp.client_socket:DEBUG:segment len=1018, checksum=0xb9cf
+2026-02-19 19:30:02,802:btcp.client_socket:DEBUG:sending seqnum=10783, checksum=0xb9cf
+2026-02-19 19:30:02,802:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,803:btcp.client_socket:INFO:Managed to queue 12 out of 12 bytes for transmission
+2026-02-19 19:30:02,803:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,803:btcp.client_socket:DEBUG:shutdown called
+2026-02-19 19:30:02,803:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:02,803:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,803:btcp.server_socket:DEBUG:received segment len=1018, checksum field=b9cf
+2026-02-19 19:30:02,803:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,803:btcp.server_socket:DEBUG:recv called
+2026-02-19 19:30:02,804:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,804:btcp.server_socket:DEBUG:received seqnum=2a1f, checksum field=b9cf
+2026-02-19 19:30:02,804:btcp.server_socket:INFO:Retrieving data from receive queue
+2026-02-19 19:30:02,804:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,805:btcp.server_socket:INFO:Blocking get for first chunk of data.
+2026-02-19 19:30:02,805:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,806:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:02,806:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:02,806:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:02,806:btcp.server_socket:DEBUG:First chunk of data retrieved.
+2026-02-19 19:30:02,806:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:02,806:btcp.server_socket:DEBUG:Looping over rest of queue.
+2026-02-19 19:30:02,807:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,807:btcp.server_socket:DEBUG:Queue emptied or timeout reached
+2026-02-19 19:30:02,807:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:02,808:btcp.server_socket:INFO:bytearray(b'Hello world!')
+2026-02-19 19:30:02,808:btcp.server_socket:DEBUG:recv called
+2026-02-19 19:30:02,809:btcp.server_socket:INFO:Retrieving data from receive queue
+2026-02-19 19:30:02,809:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:02,809:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:02,809:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:02,809:btcp.server_socket:INFO:Blocking get for first chunk of data.
+2026-02-19 19:30:02,810:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,809:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,810:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,811:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:02,811:btcp.server_socket:DEBUG:received segment len=1018, checksum field=0000
+2026-02-19 19:30:02,811:btcp.client_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:02,811:btcp.server_socket:DEBUG:received seqnum=2a2b, checksum field=0000
+2026-02-19 19:30:02,812:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:02,812:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:02,812:btcp.server_socket:INFO:checksum failed
+2026-02-19 19:30:02,916:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:02,916:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:02,916:btcp.server_socket:DEBUG:Starting example timer.
+2026-02-19 19:30:02,916:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,024:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,024:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,025:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,025:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,133:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,133:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,134:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,134:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,241:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,241:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,241:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,242:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,351:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,351:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,351:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,352:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,458:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,458:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,458:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,459:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,566:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,566:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,567:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,567:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,678:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,678:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,678:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,678:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,785:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,785:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,786:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,786:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:03,894:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,894:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:03,895:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:03,895:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,005:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,005:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,006:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,006:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,115:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,115:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,115:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,116:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,224:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,224:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,224:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,225:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,333:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,333:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,334:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,334:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,440:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,440:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,441:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,441:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,549:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,549:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,549:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,550:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,659:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,659:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,659:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,660:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,767:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,767:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,768:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,768:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,813:btcp.server_socket:DEBUG:Queue emptied or timeout reached
+2026-02-19 19:30:04,814:btcp.server_socket:INFO:bytearray(b'')
+2026-02-19 19:30:04,814:btcp.server_socket:INFO:No data received for 2 seconds.
+2026-02-19 19:30:04,814:btcp.server_socket:INFO:Returning empty bytes to caller, signalling disconnect.
+2026-02-19 19:30:04,875:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,875:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,876:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,876:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:04,984:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,984:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:04,985:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:04,985:btcp.server_socket:DEBUG:Example timer elapsed.
+2026-02-19 19:30:05,093:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,093:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,093:btcp.server_socket:DEBUG:Starting example timer.
+2026-02-19 19:30:05,094:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,201:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,201:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,201:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,202:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,311:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,311:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,312:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,312:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,419:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,419:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,420:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,420:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,527:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,527:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,527:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,528:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,636:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,636:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,637:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,637:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,745:btcp.client_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,745:btcp.server_socket:DEBUG:lossy_layer_tick called
+2026-02-19 19:30:05,746:btcp.server_socket:DEBUG:Example timer already running.
+2026-02-19 19:30:05,746:btcp.server_socket:DEBUG:Example timer not yet elapsed.
+2026-02-19 19:30:05,825:unittests.py:INFO:Process '_segment_length_client' (3624) completed gracefully
+2026-02-19 19:30:05,825:unittests.py:INFO:waiting for a process to finish for 1.720 seconds
+2026-02-19 19:30:05,826:unittests.py:INFO:Process '_segment_length_server' (10660) completed gracefully
+ok
+test_10_connect (__main__.T.test_10_connect) ... 2026-02-19 19:30:05,833:unittests.py:INFO:waiting for a process to finish for 5.000 seconds
+2026-02-19 19:30:06,023:btcp.client_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,023:btcp.server_socket:DEBUG:__init__() called.
+2026-02-19 19:30:06,023:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,023:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,023:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 5685
+2026-02-19 19:30:06,023:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 22297
+2026-02-19 19:30:06,024:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:06,024:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:06,030:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:06,030:btcp.server_socket:INFO:Socket initialized with recvbuf size 1000
+2026-02-19 19:30:06,030:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:06,031:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:06,031:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:06,031:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 20000, remote address localhost & port 30000
+2026-02-19 19:30:06,031:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 30000, remote address localhost & port 20000
+2026-02-19 19:30:06,032:btcp.client_socket:INFO:Socket initialized with sendbuf size 1000
+2026-02-19 19:30:06,032:btcp.server_socket:DEBUG:accept called
+2026-02-19 19:30:06,032:btcp.client_socket:DEBUG:connect called
+2026-02-19 19:30:06,083:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,083:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,084:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,084:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,084:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,085:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,085:btcp.client_socket:INFO:SYN sent with seqnum: 17887 size: 1018
+2026-02-19 19:30:06,085:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,086:btcp.server_socket:DEBUG:current state: 0
+2026-02-19 19:30:06,086:btcp.server_socket:DEBUG:received segment len=1018, checksum field=b61f
+2026-02-19 19:30:06,086:btcp.server_socket:DEBUG:received seqnum=45df, checksum field=b61f
+2026-02-19 19:30:06,087:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,087:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,088:btcp.server_socket:DEBUG:_closed_segment_received called
+2026-02-19 19:30:06,088:btcp.server_socket:WARNING:Segment received in CLOSED state.
+2026-02-19 19:30:06,088:btcp.server_socket:WARNING:Normally we wouldn't process this, but the rudimentary implementation never leaves the CLOSED state.
+2026-02-19 19:30:06,089:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,089:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,089:btcp.server_socket:INFO:SYN received from client
+2026-02-19 19:30:06,089:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,089:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,090:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,090:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,091:btcp.server_socket:INFO:SYN-ACK sent
+2026-02-19 19:30:06,091:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,091:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:06,091:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,091:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:06,092:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,092:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,092:btcp.client_socket:INFO:SYN-ACK received: seq=14281 ack=17888
+2026-02-19 19:30:06,093:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,093:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,093:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,094:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,094:btcp.client_socket:INFO:handshake successful
+2026-02-19 19:30:06,094:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,095:btcp.client_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,095:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:06,095:btcp.server_socket:DEBUG:received segment len=1018, checksum field=8054
+2026-02-19 19:30:06,095:btcp.server_socket:DEBUG:received seqnum=45e0, checksum field=8054
+2026-02-19 19:30:06,096:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,096:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,096:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,097:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,097:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:06,097:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:06,160:unittests.py:INFO:Process '_connect_server' (22964) completed gracefully
+2026-02-19 19:30:06,161:unittests.py:INFO:waiting for a process to finish for 4.673 seconds
+2026-02-19 19:30:06,161:unittests.py:INFO:Process '_connect_client' (17312) completed gracefully
+ok
+test_11_hello_world (__main__.T.test_11_hello_world) ... 2026-02-19 19:30:06,171:unittests.py:INFO:waiting for a process to finish for 5.000 seconds
+2026-02-19 19:30:06,347:btcp.server_socket:DEBUG:__init__() called.
+2026-02-19 19:30:06,347:btcp.client_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,347:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,347:btcp.btcp_socket:DEBUG:__init__ called
+2026-02-19 19:30:06,347:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 26293
+2026-02-19 19:30:06,348:btcp.btcp_socket:DEBUG:Socket initialized with window 10 and timeout 2 secs and isn 34540
+2026-02-19 19:30:06,348:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:06,348:btcp.lossy_layer:INFO:LossyLayer.__init__() was called
+2026-02-19 19:30:06,353:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:06,353:btcp.server_socket:INFO:Socket initialized with recvbuf size 1000
+2026-02-19 19:30:06,353:btcp.lossy_layer:INFO:Starting network thread
+2026-02-19 19:30:06,354:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:06,354:btcp.lossy_layer:INFO:Starting handle_incoming_segments
+2026-02-19 19:30:06,354:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 20000, remote address localhost & port 30000
+2026-02-19 19:30:06,354:btcp.lossy_layer:INFO:Lossy layer initialized, listening on local address localhost & port 30000, remote address localhost & port 20000
+2026-02-19 19:30:06,355:btcp.client_socket:INFO:Socket initialized with sendbuf size 1000
+2026-02-19 19:30:06,355:btcp.server_socket:DEBUG:accept called
+2026-02-19 19:30:06,355:btcp.client_socket:DEBUG:connect called
+2026-02-19 19:30:06,406:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,406:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,407:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,407:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,407:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,407:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,408:btcp.client_socket:INFO:SYN sent with seqnum: 65104 size: 1018
+2026-02-19 19:30:06,408:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,409:btcp.server_socket:DEBUG:current state: 0
+2026-02-19 19:30:06,409:btcp.server_socket:DEBUG:received segment len=1018, checksum field=fdad
+2026-02-19 19:30:06,409:btcp.server_socket:DEBUG:received seqnum=fe50, checksum field=fdad
+2026-02-19 19:30:06,409:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,410:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,410:btcp.server_socket:DEBUG:_closed_segment_received called
+2026-02-19 19:30:06,411:btcp.server_socket:WARNING:Segment received in CLOSED state.
+2026-02-19 19:30:06,411:btcp.server_socket:WARNING:Normally we wouldn't process this, but the rudimentary implementation never leaves the CLOSED state.
+2026-02-19 19:30:06,411:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,412:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,412:btcp.server_socket:INFO:SYN received from client
+2026-02-19 19:30:06,412:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,412:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,412:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,413:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,413:btcp.server_socket:INFO:SYN-ACK sent
+2026-02-19 19:30:06,413:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,414:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:06,414:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,414:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:06,414:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,414:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,415:btcp.client_socket:INFO:SYN-ACK received: seq=53826 ack=65105
+2026-02-19 19:30:06,415:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,415:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,415:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,416:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,416:btcp.client_socket:INFO:handshake successful
+2026-02-19 19:30:06,416:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,416:btcp.client_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,417:btcp.server_socket:DEBUG:current state: 3
+2026-02-19 19:30:06,417:btcp.server_socket:DEBUG:received segment len=1018, checksum field=2d69
+2026-02-19 19:30:06,417:btcp.server_socket:DEBUG:received seqnum=fe51, checksum field=2d69
+2026-02-19 19:30:06,417:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,417:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,418:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,418:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,418:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:06,418:btcp.server_socket:DEBUG:Example timer not running.
+2026-02-19 19:30:06,419:btcp.client_socket:DEBUG:send called
+2026-02-19 19:30:06,419:btcp.server_socket:DEBUG:recv called
+2026-02-19 19:30:06,419:btcp.client_socket:DEBUG:12 bytes passed to send
+2026-02-19 19:30:06,419:btcp.server_socket:INFO:Retrieving data from receive queue
+2026-02-19 19:30:06,419:btcp.client_socket:INFO:Queueing data for transmission
+2026-02-19 19:30:06,419:btcp.server_socket:INFO:Blocking get for first chunk of data.
+2026-02-19 19:30:06,420:btcp.client_socket:DEBUG:Cumulative data queued: 0 bytes
+2026-02-19 19:30:06,420:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,420:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,420:btcp.client_socket:DEBUG:Putting chunk in send queue.
+2026-02-19 19:30:06,420:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,421:btcp.client_socket:DEBUG:segment len=1018, checksum=0xbb6e
+2026-02-19 19:30:06,421:btcp.client_socket:DEBUG:sending seqnum=65104, checksum=0xbb6e
+2026-02-19 19:30:06,421:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,422:btcp.server_socket:DEBUG:lossy_layer_segment_received called
+2026-02-19 19:30:06,422:btcp.client_socket:INFO:Managed to queue 12 out of 12 bytes for transmission
+2026-02-19 19:30:06,422:btcp.server_socket:DEBUG:current state: 4
+2026-02-19 19:30:06,422:btcp.server_socket:DEBUG:received segment len=1018, checksum field=bb6e
+2026-02-19 19:30:06,423:btcp.server_socket:DEBUG:received seqnum=fe50, checksum field=bb6e
+2026-02-19 19:30:06,423:btcp.btcp_socket:DEBUG:verify_cksum() called
+2026-02-19 19:30:06,423:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,423:btcp.btcp_socket:DEBUG:unpack_segment_header() called
+2026-02-19 19:30:06,423:btcp.btcp_socket:DEBUG:unpack_segment_header() done
+2026-02-19 19:30:06,424:btcp.btcp_socket:DEBUG:build_segment_header() called
+2026-02-19 19:30:06,424:btcp.server_socket:DEBUG:First chunk of data retrieved.
+2026-02-19 19:30:06,424:btcp.btcp_socket:DEBUG:build_segment_header() done
+2026-02-19 19:30:06,424:btcp.server_socket:DEBUG:Looping over rest of queue.
+2026-02-19 19:30:06,424:btcp.btcp_socket:DEBUG:in_cksum() called
+2026-02-19 19:30:06,425:btcp.server_socket:DEBUG:Queue emptied or timeout reached
+2026-02-19 19:30:06,425:btcp.server_socket:INFO:bytearray(b'Hello world!')
+2026-02-19 19:30:06,425:btcp.lossy_layer:DEBUG:Attempting to send segment:
+2026-02-19 19:30:06,444:unittests.py:INFO:Process '_hello_world_server' (21440) completed gracefully
+2026-02-19 19:30:06,445:unittests.py:INFO:waiting for a process to finish for 4.726 seconds
+2026-02-19 19:30:06,445:unittests.py:INFO:Process '_hello_world_client' (22432) completed gracefully
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.926s
+
+OK
