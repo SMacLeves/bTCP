@@ -2,6 +2,7 @@ import struct
 import logging
 import random
 from enum import IntEnum
+from btcp.constants import HEADER_SIZE, SEGMENT_SIZE
 
 
 logger = logging.getLogger(__name__)
@@ -47,6 +48,8 @@ class BTCPSocket:
     """Base class for bTCP client and server sockets. Contains static helper
     methods that will definitely be useful for both sending and receiving side.
     """
+    MAX_SEQ = 2**16
+
     def __init__(self, window, timeout, isn):
         logger.debug("__init__ called")
         self._window = window
@@ -152,6 +155,54 @@ class BTCPSocket:
         #raise_NotImplementedError("No implementation of unpack_segment_header present. Read the comments & code of btcp_socket.py. You should really implement the packing / unpacking of the header into field values before doing anything else!")
         logger.debug("unpack_segment_header() done")
         return seqnum, acknum, syn_set, ack_set, fin_set, window, length, checksum
+    
+    
+
+    @staticmethod
+    def wrap16(value):
+        return value % BTCPSocket.MAX_SEQ
+    
+    def make_segment(self, seqnum, acknum=0,
+                     syn=False, ack=False, fin=False,
+                     window=0, payload=b""):
+        seqnum = self.wrap16(seqnum)
+        acknum = self.wrap16(acknum)
+        
+        header = self.build_segment_header(
+            seqnum=seqnum,
+            acknum=acknum,
+            syn_set=syn,
+            ack_set=ack,
+            fin_set=fin,
+            window=window,
+            length=len(payload),
+            checksum=0
+        )
+
+        segment = header + payload
+        if len(segment) < SEGMENT_SIZE:
+            segment += b'\x00' * (SEGMENT_SIZE - len(segment))
+
+        checksum = self.in_cksum(segment)
+
+        header = self.build_segment_header(
+            seqnum=seqnum,
+            acknum=acknum,
+            syn_set=syn,
+            ack_set=ack,
+            fin_set=fin,
+            window=window,
+            length=len(payload),
+            checksum=checksum
+        )
+
+        return header + payload + b'\x00' * (SEGMENT_SIZE - HEADER_SIZE - len(payload))
+    
+    def parse_segment(self, segment):
+        seqnum, acknum, syn_flag, ack_flag, fin_flag, window, length, checksum = \
+            self.unpack_segment_header(segment[:HEADER_SIZE])
+        payload = segment[HEADER_SIZE:HEADER_SIZE + length]
+        return seqnum, acknum, syn_flag, ack_flag, fin_flag, window, length, checksum, payload
 
 
 

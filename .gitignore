@@ -3,3 +3,4 @@ __pycache__
 
 # (Note to teachers:  please keep contents in sync with `src-impl/.gitignore`.)
 
+large_input.py

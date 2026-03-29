@@ -58,13 +58,57 @@ class BTCPServerSocket(BTCPSocket):
         # For this rudimentary implementation, we simply hope receive manages
         # to be faster than send.
         self._recvbuf = queue.Queue(maxsize=1000)
+        self._state = BTCPStates.CLOSED
+        self._expected_seqnum = None
+
+        self._server_isn = self._seqnum
+        self._synack_segment = None
+        self._finack_segment = None
+
+        self._control_last_sent = None
+        self._control_retries = 0
+        self._max_retries = 5
+
+        self._closing_fin_seq = None
         logger.info("Socket initialized with recvbuf size 1000")
 
         # Make sure the example timer exists from the start.
         self._example_timer = None
         self._lossy_layer.start_network_thread()
 
+    def _advertised_window(self):
+        return max(0, self._window - self._recvbuf.qsize())
+    
+    def _send_ack(self):
+        ack_segment = self.make_segment(
+            seqnum=self._server_isn + 1,
+            acknum=self._expected_seqnum,
+            ack=True,
+            window=self._advertised_window()
+        )
+        self._lossy_layer.send_segment(ack_segment)
 
+    def _check_timers(self):
+        now = time.monotonic_ns()
+
+        if self._state == BTCPStates.SYN_RCVD and self._synack_segment is not None:
+            if self._control_last_sent is not None and now - self._control_last_sent > self.timeout_nanosecs:
+                self._control_retries += 1
+                if self._control_retries > self._max_retries:
+                    self._state = BTCPStates.CLOSED
+                    return
+                self._lossy_layer.send_segment(self._synack_segment)
+                self._control_last_sent = now
+
+        elif self._state == BTCPStates.CLOSING and self._finack_segment is not None:
+            if self._control_last_sent is not None and now - self._control_last_sent > self.timeout_nanosecs:
+                self._control_retries += 1
+                if self._control_retries > self._max_retries:
+                    self._state = BTCPStates.CLOSED
+                    return
+                self._lossy_layer.send_segment(self._finack_segment)
+                self._control_last_sent = now
+    
     ###########################################################################
     ### The following section is the interface between the transport layer  ###
     ### and the lossy (network) layer. When a segment arrives, the lossy    ###
@@ -117,27 +161,95 @@ class BTCPServerSocket(BTCPSocket):
         function for each state.
         """
         logger.debug("lossy_layer_segment_received called")
-        logger.debug(f"current state: {self._state}")
-        #logger.debug(segment)
-        #raise_NotImplementedError("Only rudimentary implementation of lossy_layer_segment_received present. Read the comments & code of server_socket.py, then remove the NotImplementedError.")
-
-        logger.debug(f"received segment len={len(segment)}, checksum field={segment[8:10].hex()}") 
-        logger.debug(f"received seqnum={segment[0:2].hex()}, checksum field={segment[8:10].hex()}")
+        logger.debug("current state: %s", self._state)
 
         if not self.verify_checksum(segment):
-            logger.info("checksum failed") # placeholder, probably discarding the segment is the best as the pdf says
+            logger.debug("Dropping corrupt segment")
+            self._check_timers()
             return
-        
-        match self._state:
-            case BTCPStates.CLOSED:
-                self._closed_segment_received(segment)
-            case BTCPStates.CLOSING:
-                self._closing_segment_received(segment)
-            case _:
-                self._other_segment_received(segment)
 
-        self._expire_timers()
-        return
+        seqnum, acknum, syn_flag, ack_flag, fin_flag, window, length, checksum, payload = self.parse_segment(segment)
+
+        if self._state == BTCPStates.ACCEPTING:
+            if syn_flag and not ack_flag and not fin_flag:
+                self._expected_seqnum = seqnum + 1
+                self._server_isn = self._seqnum
+
+                self._synack_segment = self.make_segment(
+                    seqnum=self._server_isn,
+                    acknum=self._expected_seqnum,
+                    syn=True,
+                    ack=True,
+                    window=self._advertised_window()
+                )
+                self._lossy_layer.send_segment(self._synack_segment)
+
+                self._state = BTCPStates.SYN_RCVD
+                self._control_last_sent = time.monotonic_ns()
+                self._control_retries = 0
+                logger.info("Sent SYN|ACK")
+
+        elif self._state == BTCPStates.SYN_RCVD:
+            if ack_flag and not syn_flag and not fin_flag and acknum == self.wrap16(self._server_isn + 1):
+                self._state = BTCPStates.ESTABLISHED
+                logger.info("Connection established")
+            elif syn_flag:
+                # duplicate SYN: resend SYN|ACK
+                self._lossy_layer.send_segment(self._synack_segment)
+                self._control_last_sent = time.monotonic_ns()
+
+        elif self._state == BTCPStates.ESTABLISHED:
+            # invalid SYN after establishment -> ignore
+            if syn_flag:
+                logger.debug("Ignoring invalid SYN in ESTABLISHED")
+
+            elif fin_flag and seqnum == self._expected_seqnum:
+                self._expected_seqnum += 1
+                self._closing_fin_seq = self._server_isn + 1
+
+                self._finack_segment = self.make_segment(
+                    seqnum=self._server_isn + 1,
+                    acknum=self._expected_seqnum,
+                    fin=True,
+                    ack=True,
+                    window=self._advertised_window()
+                )
+                self._lossy_layer.send_segment(self._finack_segment)
+
+                self._state = BTCPStates.CLOSING
+                self._control_last_sent = time.monotonic_ns()
+                self._control_retries = 0
+                logger.info("Received FIN, sent FIN|ACK")
+
+            elif length > 0:
+                if seqnum == self._expected_seqnum:
+                    try:
+                        self._recvbuf.put_nowait(payload)
+                        self._expected_seqnum += length
+                    except queue.Full:
+                        logger.warning("Receive buffer full")
+
+                    self._send_ack()
+
+                elif seqnum < self._expected_seqnum:
+                    # duplicate old segment
+                    self._send_ack()
+
+                else:
+                    # future / out-of-order segment
+                    self._send_ack()
+
+        elif self._state == BTCPStates.CLOSING:
+            if ack_flag and acknum == self.wrap16(self._closing_fin_seq + 1):
+                self._state = BTCPStates.CLOSED
+                logger.info("Connection closed cleanly")
+            elif fin_flag:
+                # duplicate FIN
+                if self._finack_segment is not None:
+                    self._lossy_layer.send_segment(self._finack_segment)
+                    self._control_last_sent = time.monotonic_ns()
+
+        self._check_timers()
 
 
     def _closed_segment_received(self, segment):
@@ -234,16 +346,7 @@ class BTCPServerSocket(BTCPSocket):
         lossy_layer_segment_received or lossy_layer_tick.
         """
         logger.debug("lossy_layer_tick called")
-        self._start_example_timer()
-        self._expire_timers()
-        #pass #temporary, just for the basic tests to pass
-
-        if self._state == BTCPStates.SYN_RCVD:
-            if not self._example_timer:
-                logger.info("timeout in SYN_RCVD")
-                self._start_example_timer()
-            elif self._state == BTCPStates.ESTABLISHED:
-                pass
+        self._check_timers()
         #raise_NotImplementedError("No implementation of lossy_layer_tick present. Read the comments & code of server_socket.py.")
 
 
@@ -310,7 +413,17 @@ class BTCPServerSocket(BTCPSocket):
         this project.
         """
         logger.debug("accept called")
+
+        if self._state != BTCPStates.CLOSED:
+            raise RuntimeError("accept called while not CLOSED")
+
+        self._state = BTCPStates.ACCEPTING
+        deadline = time.monotonic() + self.timeout_secs
+
         while self._state != BTCPStates.ESTABLISHED:
+            if time.monotonic() > deadline:
+                self._state = BTCPStates.CLOSED
+                raise TimeoutError()
             time.sleep(0.01)
         #raise_NotImplementedError("No implementation of accept present. Read the comments & code of server_socket.py.")
 
@@ -346,41 +459,23 @@ class BTCPServerSocket(BTCPSocket):
         *empty* response signals a disconnect.
         """
         logger.debug("recv called")
-        #raise_NotImplementedError("Only rudimentary implementation of recv present. Read the comments & code of server_socket.py, then remove the NotImplementedError.")
-
-        # Rudimentary example implementation:
-        # Empty the queue in a loop, reading into a larger bytearray object.
-        # Once empty, return the data as bytes.
-        # If no data is received for the given timeout, a disconnect is assumed.
-        # At that point recv returns no data and thereby signals disconnect
-        # to the server application.
-        # Proper handling should use the bTCP state machine to check that the
-        # client has disconnected when a timeout happens, and keep blocking
-        # until data has actually been received if it's still possible for
-        # data to appear.
         data = bytearray()
-        logger.info("Retrieving data from receive queue")
-        try:
-            # Wait until one segment becomes available in the buffer, or
-            # timeout signalling disconnect.
-            logger.info("Blocking get for first chunk of data.")
-            data.extend(self._recvbuf.get(block=True, timeout=self.timeout_secs)) 
-            logger.debug("First chunk of data retrieved.")
-            logger.debug("Looping over rest of queue.")
-            while True:
-                # Empty the rest of the buffer, until queue.Empty exception
-                # exits the loop. If that happens, data contains received
-                # segments so that will *not* signal disconnect.
-                data.extend(self._recvbuf.get_nowait())
-                logger.debug("Additional chunk of data retrieved.")
-        except queue.Empty:
-            logger.debug("Queue emptied or timeout reached")
-            pass # (Not break: the exception itself has exited the loop)
-        logger.info(data)
-        if not data:
-            logger.info(f"No data received for {self.timeout_secs} seconds.")
-            logger.info("Returning empty bytes to caller, signalling disconnect.")
-        return bytes(data)
+
+        while True:
+            if self._state == BTCPStates.CLOSED and self._recvbuf.empty():
+                return b""
+
+            try:
+                chunk = self._recvbuf.get(timeout=0.1)
+                data.extend(chunk)
+
+                while True:
+                    data.extend(self._recvbuf.get_nowait())
+
+            except queue.Empty:
+                if data:
+                    return bytes(data)
+                continue
 
 
     def close(self):
